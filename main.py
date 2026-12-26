@@ -18,6 +18,12 @@ def main():
     script_dir = Path(__file__).parent
     source_path = script_dir / "duel.jpg"
 
+    # Verify JPEG magic bytes (FF D8)
+    with open(source_path, "rb") as f:
+        magic = f.read(2)
+    if magic != b"\xff\xd8":
+        raise SystemExit(f"CHECK FAILED: Source file is not a valid JPEG (magic bytes: {magic.hex()})")
+
     # Check source file size
     source_size = os.path.getsize(source_path)
     if source_size > 1048576:
